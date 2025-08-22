@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - Online Movie Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --info: #17a2b8;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--dark));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('data:image/jpeg;base64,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') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Movies Section */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            color: var(--dark);
+            font-size: 2.2rem;
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .movie-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .movie-poster {
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .movie-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .movie-card:hover .movie-poster img {
+            transform: scale(1.05);
+        }
+
+        .movie-info {
+            padding: 15px;
+        }
+
+        .movie-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .movie-details {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .rating {
+            color: var(--warning);
+            font-weight: bold;
+        }
+
+        /* Booking Process */
+        .booking-process {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #ddd;
+            z-index: -1;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .step::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-film"></i>
+                    <span>CineBook</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Movies</a></li>
+                        <li><a href="#">Theaters</a></li>
+                        <li><a href="#">Showtimes</a></li>
+                        <li><a href="#">Reviews</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Login</button>
+                    <button class="btn btn-primary">Register</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Book Your Movie Experience</h1>
+                <p>Discover the latest movies, watch trailers, read reviews and book tickets all in one place.</p>
+                <button class="btn btn-primary">Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Now Showing -->
+    <section class="container">
+        <h2 class="section-title">Now Showing</h2>
+        <div class="movies-grid">
+            <!-- Movie 1 -->
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Movie Poster">
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">Spider-Man: Way Home</h3>
+                    <div class="movie-details">
+                        <span>Action</span>
+                        <span class="rating"><i class="fas fa-star"></i> 8.5</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Book Tickets</button>
+                </div>
+            </div>
+
+            <!-- Movie 2 -->
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Movie Poster">
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">The Batman</h3>
+                    <div class="movie-details">
+                        <span>Action</span>
+                        <span class="rating"><i class="fas fa-star"></i> 8.2</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Book Tickets</button>
+                </div>
+            </div>
+
+            <!-- Movie 3 -->
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Movie Poster">
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">No Time To Die</h3>
+                    <div class="movie-details">
+                        <span>Action</span>
+                        <span class="rating"><i class="fas fa-star"></i> 7.9</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Book Tickets</button>
+                </div>
+            </div>
+
+            <!-- Movie 4 -->
+            <div class="movie-card">
+                <div class="movie-poster">
+                    <img src="https://images.unsplash.com/photo-1574267432553-4b4628081c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Movie Poster">
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">Avatar: The Way of Water</h3>
+                    <div class="movie-details">
+                        <span>Adventure</span>
+                        <span class="rating"><i class="fas fa-star"></i> 8.7</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Book Tickets</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Process -->
+    <section class="container">
+        <h2 class="section-title">How to Book</h2>
+        <div class="booking-process">
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Choose Movie</h3>
+                    <p>Select your preferred movie</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Select Showtime</h3>
+                    <p>Pick date and time</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Choose Seats</h3>
+                    <p>Pick your favorite seats</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Payment</h3>
+                    <p>Secure payment process</p>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn btn-primary">Start Booking Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="container">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <h3>Easy Booking</h3>
+                <p>Book your tickets in just a few clicks with our user-friendly interface.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>Movie Trailers</h3>
+                <p>Watch trailers and get detailed information about all movies.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Reviews & Ratings</h3>
+                <p>Read genuine reviews and ratings from other movie enthusiasts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About CineBook</h3>
+                    <p>Your one-stop solution for all movie ticket bookings. Watch trailers, read reviews and book tickets in advance.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Movies</a></li>
+                        <li><a href="#">Theaters</a></li>
+                        <li><a href="#">Showtimes</a></li>
+                        <li><a href="#">Prices</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>Stay connected with us on social media</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 CineBook Online Movie Booking System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookButtons = document.querySelectorAll('.btn-primary');
+            
+            bookButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Booking functionality would open here!');
+                });
+            });
+            
+            // Login button
+            const loginBtn = document.querySelector('.btn-outline');
+            loginBtn.addEventListener('click', function() {
+                alert('Login modal would appear here!');
+            });
+        });
+    </script>
+</body>
+</html>
